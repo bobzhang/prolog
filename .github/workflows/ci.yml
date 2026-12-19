@@ -48,6 +48,7 @@ jobs:
         run: moon build --target wasm cmd/prolog
 
       - name: Check generated interfaces
+        if: matrix.moonbit == 'pre-release'
         run: |
           moon info
           git diff --exit-code -- '*generated.mbti'

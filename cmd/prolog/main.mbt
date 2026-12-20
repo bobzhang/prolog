@@ -117,7 +117,7 @@ async fn run() -> Int32 raise CliError {
 fn opts_from_matches(
   matches : @argparse.Matches,
 ) -> @lib.Options raise CliError {
-  let base = @lib.Options::new()
+  let base = @lib.Options()
   fn int_opt(name : String, default : Int32) -> Int32 raise CliError {
     match matches.values.get(name) {
       Some([v, ..]) => {

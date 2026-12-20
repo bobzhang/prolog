@@ -72,8 +72,8 @@ pub struct Options {
   max_steps : Int32
   max_solutions : Int32
 }
+pub fn Options::Options() -> Self
 pub fn Options::make(Int32, Bool, Int32, Int32) -> Self
-pub fn Options::new() -> Self
 
 pub struct Program {
   clauses : Map[String, Array[Clause]]

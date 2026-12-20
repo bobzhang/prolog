@@ -28,7 +28,7 @@ pub struct Options {
 
 ///|
 /// Default search options.
-pub fn Options::new() -> Options {
+pub fn Options::Options() -> Options {
   { max_depth: 32, ilds: true, max_steps: 1_000_000, max_solutions: 1_000, }
 }
 

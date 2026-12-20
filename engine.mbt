@@ -183,7 +183,7 @@ pub fn Program::query(
   self : Program,
   goal : String,
 ) -> QueryResult raise PrologError {
-  self.query_with(goal, Options::new())
+  self.query_with(goal, Options())
 }
 
 ///|

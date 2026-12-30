@@ -10,7 +10,7 @@ suberror CliError {
 async fn main_async() -> Unit {
   let code = run() catch {
     CliError::Msg(msg) => {
-      ignore(@stdio.stderr.write("\{msg}\n") catch { _ => () })
+      ignore(@stdio.stderr.text.write("\{msg}\n") catch { _ => () })
       @env.exit(2)
       fail("unreachable")
     }
@@ -82,7 +82,7 @@ async fn run() -> Int32 raise CliError {
       _ => ""
     }
   } else {
-    @fs.read_file(file).text() catch {
+    @fs.read_text(file) catch {
       e => raise CliError::Msg("cannot read \{file}: \{e.to_string()}")
     }
   }
@@ -143,7 +143,7 @@ fn opts_from_matches(
 ///|
 /// Write to stdout, reporting I/O failure instead of raising.
 async fn stdout_write(text : String) -> Bool noraise {
-  @stdio.stdout.write(text) catch {
+  @stdio.stdout.text.write(text) catch {
     _ => return false
   }
   true
@@ -152,7 +152,7 @@ async fn stdout_write(text : String) -> Bool noraise {
 ///|
 /// Write to stderr, reporting I/O failure instead of raising.
 async fn stderr_write(text : String) -> Bool noraise {
-  @stdio.stderr.write(text) catch {
+  @stdio.stderr.text.write(text) catch {
     _ => return false
   }
   true
@@ -304,7 +304,7 @@ fn statement_complete(text : String) -> Bool {
 async fn repl(program : @lib.Program, opts : @lib.Options) -> Unit noraise {
   let mut buffer : Array[String] = []
   while true {
-    let line = @stdio.stdin.read_until("\n") catch { _ => None }
+    let line = @stdio.stdin.text.read_until("\n") catch { _ => None }
     match line {
       None => {
         if !buffer.is_empty() {
@@ -331,6 +331,6 @@ async fn repl(program : @lib.Program, opts : @lib.Options) -> Unit noraise {
 }
 
 ///|
-fn main {
-  @async.run_async_main(main_async)
+async fn main {
+  main_async()
 }
